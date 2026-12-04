@@ -1,0 +1,81 @@
+<%- include('header', { title }) %>
+<main class="shell">
+  <% if (isHome) { %>
+    <section class="store-hero">
+      <div class="hero-copy">
+        <h1>Good bread.<br>Great mornings.</h1>
+        <p>Crusty loaves, buttery pastries and something sweet for the table.</p>
+        <a class="button button-gold" href="#catalog">Shop the bakery</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Sourdough loaves and a butter croissant"></div>
+    </section>
+  <% } %>
+  <section id="catalog" class="catalog-section">
+    <div class="catalog-heading">
+      <% if (isHome) { %><h2>From the bakery</h2><% } else { %><h1>Bakery catalog</h1><% } %>
+    </div>
+    <%
+      const currentSort = query.order + ':' + (query.direction === 1 ? 'asc' : 'desc');
+      const categoryUrl = value => {
+        const params = new URLSearchParams({ sort: currentSort });
+        if (value) params.set('productCollection', value);
+        if (query.search) params.set('search', query.search);
+        if (query.limit !== 12) params.set('limit', String(query.limit));
+        return '/catalog?' + params.toString() + '#catalog';
+      };
+      const categories = Object.entries(productCategories);
+      if (query.productCollection && !Object.hasOwn(productCategories, query.productCollection)) {
+        categories.push([query.productCollection, productCategoryLabel(query.productCollection)]);
+      }
+    %>
+    <nav class="category-list" aria-label="Bakery categories">
+      <a class="category-chip" href="<%= categoryUrl('') %>" <%- !query.productCollection ? 'aria-current="page"' : '' %>>All products</a>
+      <% categories.forEach(([value, label]) => { %>
+        <a class="category-chip" href="<%= categoryUrl(value) %>" <%- query.productCollection === value ? 'aria-current="page"' : '' %>><%= label %></a>
+      <% }) %>
+    </nav>
+    <form class="catalog-filters" method="get" action="/catalog#catalog">
+      <% if (query.productCollection) { %><input type="hidden" name="productCollection" value="<%= query.productCollection %>"><% } %>
+      <% if (query.limit !== 12) { %><input type="hidden" name="limit" value="<%= query.limit %>"><% } %>
+      <label>Search products<input type="search" name="search" placeholder="Try sourdough or croissant" value="<%= query.search ?? '' %>" maxlength="100"></label>
+      <label>Sort by
+        <select name="sort">
+          <% sortOptions.forEach(option => { const value = option.order + ':' + option.direction; %>
+            <option value="<%= value %>" <%= currentSort === value ? 'selected' : '' %>><%= option.label %></option>
+          <% }) %>
+        </select>
+      </label>
+      <button class="button" type="submit">Apply</button>
+    </form>
+    <% if (!products.length) { %>
+      <div class="panel empty-state"><h3>No products found</h3><p>Try another search or browse all bakery products.</p><a class="button button-outline" href="/catalog">Clear filters</a></div>
+    <% } %>
+    <div class="product-grid">
+      <% products.forEach(product => { %>
+        <article class="product-card">
+          <a class="product-photo" tabindex="-1" aria-hidden="true" href="/catalog/<%= product._id %>">
+            <img src="<%= imageUrl(product.productImages?.[0]) %>" alt="" loading="lazy" data-fallback>
+          </a>
+          <div class="product-card-body">
+            <p class="eyebrow"><%= productCategoryLabel(product.productCollection) %></p>
+            <h3><a href="/catalog/<%= product._id %>"><%= product.productName %></a></h3>
+            <% if (product.productDesc) { %><p class="product-description"><%= product.productDesc %></p><% } %>
+            <div class="product-card-bottom">
+              <strong>$<%= Number(product.productPrice).toFixed(2) %></strong>
+              <button class="button button-small button-outline" type="button" data-add="<%= product._id %>" data-stock="<%= product.productCount %>" <%= product.productCount > 0 ? '' : 'disabled' %>><%= product.productCount > 0 ? 'Add to basket' : 'Sold out' %></button>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <% if (query.page > 1 || hasNext) { %>
+      <nav class="pagination" aria-label="Catalog pages">
+        <% if (query.page > 1) { %><a class="button button-outline" href="<%= pagination(query.page - 1) %>">Previous</a><% } %>
+        <span>Page <%= query.page %></span>
+        <% if (hasNext) { %><a class="button button-outline" href="<%= pagination(query.page + 1) %>">Next</a><% } %>
+      </nav>
+    <% } %>
+  </section>
+</main>
+<p class="toast" role="status" data-toast hidden></p>
+<%- include('footer') %>

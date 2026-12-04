@@ -1,0 +1,29 @@
+<%- include('header', { title }) %>
+<main class="shell content-page">
+  <a class="back-link" href="/catalog">Back to catalog</a>
+  <article class="product-detail">
+    <div>
+      <% const images = product.productImages?.length ? product.productImages : [null]; %>
+      <div class="product-photo detail-photo"><img id="product-image" src="<%= imageUrl(images[0]) %>" alt="<%= product.productName %>" data-fallback></div>
+      <% if (images.length > 1) { %>
+        <div class="image-preview product-thumbnails">
+          <% images.forEach((path, index) => { %>
+            <button type="button" aria-label="Show image <%= index + 1 %>" aria-pressed="<%= index === 0 %>" data-gallery-image="<%= imageUrl(path) %>">
+              <img src="<%= imageUrl(path) %>" alt="" data-fallback>
+            </button>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow"><%= productCategoryLabel(product.productCollection) %></p>
+      <h1><%= product.productName %></h1>
+      <p class="detail-price">$<%= Number(product.productPrice).toFixed(2) %></p>
+      <% if (product.productDesc) { %><p class="product-description"><%= product.productDesc %></p><% } %>
+      <p class="muted"><%= ['DRINK', 'DRINKS'].includes(product.productCollection) ? product.productVolume + ' L' : (product.productSize ?? 'NORMAL').toLowerCase() + ' portion' %> · <%= product.productCount > 0 ? product.productCount + ' in stock' : 'Sold out' %></p>
+      <button class="button" type="button" data-add="<%= product._id %>" data-stock="<%= product.productCount %>" <%= product.productCount > 0 ? '' : 'disabled' %>>Add to basket</button>
+    </div>
+  </article>
+</main>
+<p class="toast" role="status" data-toast hidden></p>
+<%- include('footer') %>

@@ -1,0 +1,50 @@
+<% const editing = Boolean(product); %>
+<div class="form-row">
+  <label class="form-group col-sm-6">Product name<input class="form-control" name="productName" value="<%= product?.productName ?? '' %>" maxlength="120" required></label>
+  <label class="form-group col-sm-6">Category
+    <select class="form-control" name="productCollection" required>
+      <% if (editing && !Object.keys(productCategories).includes(product.productCollection)) { %>
+        <option value="<%= product.productCollection %>" selected><%= productCategoryLabel(product.productCollection) %></option>
+      <% } %>
+      <% Object.entries(productCategories).forEach(([value, label]) => { %>
+        <option value="<%= value %>" <%= product?.productCollection === value ? 'selected' : '' %>><%= label %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="form-group col-sm-6">Price ($)<input class="form-control" type="number" name="productPrice" min="0" step="0.01" value="<%= product?.productPrice ?? '' %>" required></label>
+  <label class="form-group col-sm-6">Stock<input class="form-control" type="number" name="productCount" min="0" step="1" value="<%= product?.productCount ?? '' %>" required></label>
+  <% if (editing) { %><input type="hidden" name="expectedCount" value="<%= product.productCount %>"><% } %>
+  <label class="form-group col-sm-6">Portion
+    <select class="form-control" name="productSize">
+      <% Object.values(ProductSize).forEach(size => { %>
+        <option value="<%= size %>" <%= (product?.productSize ?? ProductSize.NORMAL) === size ? 'selected' : '' %>><%= size[0] + size.slice(1).toLowerCase() %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="form-group col-sm-6">Volume (L)
+    <select class="form-control" name="productVolume">
+      <% Object.values(ProductVolume).filter(value => typeof value === 'number').sort((a, b) => a - b).forEach(volume => { %>
+        <option value="<%= volume %>" <%= (product?.productVolume ?? ProductVolume.ONE) === volume ? 'selected' : '' %>><%= volume %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label class="form-group col-sm-6">Availability
+    <select class="spec-select new-product-status" name="productStatus">
+      <option value="PAUSE" <%= !editing || product.productStatus === 'PAUSE' ? 'selected' : '' %>>Hidden</option>
+      <option value="PROSSESS" <%= SellableProductStatuses.includes(product?.productStatus) ? 'selected' : '' %>>For sale</option>
+      <option value="DELETED" <%= ['DELETE', 'DELETED'].includes(product?.productStatus) ? 'selected' : '' %>>Archived</option>
+    </select>
+  </label>
+  <label class="form-group col-12">Description<textarea class="form-control" name="productDesc" rows="3" maxlength="2000"><%= product?.productDesc ?? '' %></textarea></label>
+  <label class="form-group col-12"><%= editing ? 'Replace images' : 'Product images' %>
+    <input class="form-control-file" type="file" name="productImages" accept="image/jpeg,image/png,image/webp" multiple data-image-input>
+    <span class="small text-muted">Up to five JPEG, PNG or WebP images, 5 MB each.</span>
+  </label>
+  <div class="col-12 d-flex flex-wrap" data-image-preview></div>
+  <% if (editing && product.productImages?.length) { %>
+    <div class="col-12 d-flex flex-wrap">
+      <% product.productImages.forEach(path => { %><img class="img-thumbnail mr-2 mb-2" width="80" src="<%= imageUrl(path) %>" loading="lazy" alt="Current product image"><% }) %>
+    </div>
+    <label class="col-12"><input type="checkbox" name="removeImages" value="true"> Remove current images</label>
+  <% } %>
+</div>

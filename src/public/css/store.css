@@ -1,0 +1,71 @@
+.basket-link { padding-inline: .75rem; }
+.basket-link span { display: grid; min-width: 1.5rem; min-height: 1.5rem; padding-inline: .25rem; place-items: center; border-radius: 20px; background: #f3e1c5; }
+.store-hero { display: grid; grid-template-columns: 1fr 1.08fr; min-height: 445px; margin-top: 1.75rem; overflow: hidden; border-radius: 12px; background: #482519; color: #fff6e5; }
+.hero-copy { align-self: center; padding: clamp(1.6rem, 4.65vw, 3.75rem); }
+.hero-copy h1 { margin: .65rem 0 1rem; font-size: clamp(2.35rem, 5vw, 3.65rem); letter-spacing: -.065em; }
+.hero-copy > p { max-width: 32ch; color: #f5dbc6; font-size: 1.06rem; }
+.hero-copy .button { margin-top: .8rem; }
+.hero-image { background: #693c27 url('/img/bakery/hero.jpg') center / cover no-repeat; }
+.catalog-section { padding: clamp(2rem, 6vw, 4rem) 0 4rem; scroll-margin-top: 1rem; }
+.catalog-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .6rem; }
+.category-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1.25rem; }
+.category-chip { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .95rem; border: 1px solid var(--line); border-radius: 2rem; text-decoration: none; font-size: .94rem; font-weight: 600; background: var(--paper); }
+.category-chip:hover { background: #f2e3ce; }
+.category-chip[aria-current] { background: var(--brown); border-color: var(--brown); color: var(--paper); }
+.catalog-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, .38fr) auto; gap: .65rem; align-items: end; margin-bottom: 1.55rem; }
+.product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+.product-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--paper); }
+.product-photo { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: #efdfca; }
+.product-photo img { width: 100%; height: 100%; object-fit: cover; }
+.product-photo img[src="/img/upload.svg"] { object-fit: contain; padding: 25%; opacity: .55; }
+.product-card-body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.05rem; }
+.product-card h3 a { text-decoration: none; overflow-wrap: anywhere; }
+.product-card h3 a:hover { text-decoration: underline; }
+.eyebrow { margin-bottom: .45rem; font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: #75432b; }
+.product-description { overflow-wrap: anywhere; color: var(--muted); }
+.product-card .product-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.product-card-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; margin-top: auto; padding-top: .75rem; }
+.product-card-bottom strong { font-size: 1.19rem; }
+.empty-state { padding: 2rem; }
+.store-footer { border-top: 1px solid var(--line); background: var(--paper); }
+.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 1rem; min-height: 96px; padding: 1rem 0; }
+.product-detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); margin-top: .9rem; }
+.detail-photo { border-radius: 10px; }
+.detail-copy { align-self: center; min-width: 0; }
+.detail-copy h1 { overflow-wrap: anywhere; }
+.detail-price { font: 700 1.65rem var(--display); }
+.detail-copy .button { margin-top: .7rem; }
+.product-thumbnails { margin-top: .75rem; }
+.product-thumbnails button { padding: 3px; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; background: var(--paper); }
+.product-thumbnails button[aria-pressed="true"] { border-color: var(--brown); box-shadow: 0 0 0 1px var(--brown); }
+.basket-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(240px, 1fr); align-items: start; gap: 1.25rem; }
+.basket-items { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+.basket-item { display: grid; grid-template-columns: 75px minmax(0, 1fr) auto; align-items: center; gap: .85rem; }
+.basket-item img { width: 75px; height: 70px; border-radius: 5px; object-fit: cover; background: #f0dfcb; }
+.basket-item img[src="/img/upload.svg"] { object-fit: contain; padding: .75rem; }
+.basket-item p { margin: .2rem 0; }
+.basket-item-name { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.basket-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; }
+.basket-controls input { width: 70px; }
+.basket-total h2 { font-size: 1.6rem; }
+.basket-total dl div { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .55rem; }
+.basket-total dd { margin: 0; text-align: right; }
+.total-line { border-top: 1px solid var(--line); padding-top: .7rem; font-weight: 700; }
+.basket-total .button { width: 100%; }
+.text-button { min-height: 44px; border: 0; background: none; color: var(--brown); text-decoration: underline; cursor: pointer; font: inherit; }
+.warning { font-size: .88rem; color: #8a321b; }
+.account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 850px; }
+.account-member { max-width: 510px; }
+.order-filter { max-width: 260px; margin-bottom: .9rem; }
+.toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 2; max-width: calc(100vw - 2rem); padding: .8rem 1rem; margin: 0; border-radius: 5px; background: var(--brown); color: var(--paper); }
+@media (max-width: 850px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+    .store-hero, .product-detail, .basket-grid, .account-grid { grid-template-columns: 1fr; }
+    .store-hero { min-height: 0; margin-top: 1rem; }
+    .hero-image { min-height: 210px; }
+    .catalog-filters { grid-template-columns: minmax(0, 1fr) auto; }
+    .catalog-filters label:first-of-type { grid-column: 1 / -1; }
+    .basket-controls { grid-column: 2; }
+    .basket-item { grid-template-columns: 60px minmax(0, 1fr); }
+}
+@media (max-width: 420px) { .product-grid { grid-template-columns: 1fr; } }

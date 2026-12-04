@@ -1,0 +1,40 @@
+<%- include('includes/header', { title: 'Set up admin' }) %>
+<body class="admin-page">
+  <%- include('includes/admin-nav', { activePage: 'signup', signedIn: typeof member !== 'undefined' && Boolean(member) }) %>
+  <main class="shell admin-main">
+    <div class="panel admin-auth admin-auth-signup signup-container">
+      <h1>Set up admin</h1>
+      <form class="auth-form" onsubmit="return validateSignUpForm()" action="/admin/signup" method="post" enctype="multipart/form-data">
+        <div class="admin-fields">
+          <label>Bakery username
+            <input name="memberNick" class="member-nick" autocomplete="username" required />
+          </label>
+          <label>Phone
+            <input type="tel" name="memberPhone" class="member-phone" autocomplete="tel" required />
+          </label>
+          <label>Password
+            <input type="password" name="memberPassword" class="member-password" autocomplete="new-password" required />
+          </label>
+          <label>Repeat password
+            <input type="password" name="confirmPassword" class="confirm-password" autocomplete="new-password" required />
+          </label>
+        </div>
+        <div class="admin-signup-photo">
+          <img class="upload-img-frame" src="/img/bakery/hero.jpg" alt="Bakery photo preview" width="1500" height="1000" />
+          <div>
+            <label class="file-box">Bakery photo
+              <input type="file" id="input-file" class="upload-hidden member-image" name="memberImage"
+                accept="image/jpeg,image/png,image/webp" required />
+            </label>
+            <small class="muted">JPEG, PNG or WebP.</small>
+          </div>
+        </div>
+        <input type="hidden" name="memberType" value="RESTAURANT" />
+        <button class="button button-gold signup-btn" name="signup" type="submit">Create admin account</button>
+      </form>
+      <p class="admin-auth-footer muted">Already registered? <a href="/admin/login">Sign in</a></p>
+    </div>
+  </main>
+  <script src="/js/signup.js"></script>
+</body>
+<%- include('includes/footer') %>

@@ -1,0 +1,54 @@
+<%- include('includes/header', { title: 'Manage orders' }) %>
+<body class="admin-page">
+  <%- include('includes/admin-nav', { activePage: 'orders', signedIn: true }) %>
+  <main class="shell admin-main">
+    <header class="admin-heading"><h1>Bakery orders</h1></header>
+    <form class="inline-form admin-filter" action="/admin/order/all" method="get">
+      <label>Status
+        <select name="orderStatus">
+          <option value="">All statuses</option>
+          <% Object.entries(orderStatusLabels).forEach(([value, label]) => { %>
+            <option value="<%= value %>" <%= filters.orderStatus === value ? 'selected' : '' %>><%= label %></option>
+          <% }) %>
+        </select>
+      </label>
+      <button class="button button-small" type="submit">Filter orders</button>
+    </form>
+    <p id="admin-feedback" class="muted" role="status"></p>
+    <% if (!orders.length) { %><p class="panel muted">No orders match this view.</p><% } %>
+    <section class="order-list">
+    <% orders.forEach(order => { %>
+      <article class="panel">
+        <div class="order-heading"><h2 class="admin-order-title">Order <%= String(order._id).slice(-8).toUpperCase() %></h2><strong class="admin-order-status"><%= orderStatusLabels[order.orderStatus] %></strong></div>
+        <p class="muted"><time datetime="<%= order.createdAt.toISOString() %>"><%= order.createdAt.toLocaleDateString('en-US', { dateStyle: 'medium' }) %></time> · Member <%= order.memberId %></p>
+        <ul class="order-items">
+          <% order.orderItems.forEach(item => { const product = order.productData.find(product => String(product._id) === String(item.productId)); %>
+            <li><%= item.itemQuantity %> × <%= product?.productName ?? 'Product' %> <strong>$<%= Number(item.itemPrice).toFixed(2) %></strong> each</li>
+          <% }) %>
+        </ul>
+        <p class="admin-order-total"><strong>Total $<%= Number(order.orderTotal).toFixed(2) %></strong><span>Delivery $<%= Number(order.orderDelivery).toFixed(2) %></span></p>
+        <% if (orderTransitions[order.orderStatus]?.length) { %>
+          <form data-endpoint="/admin/order/update" data-reload class="inline-form admin-filter">
+            <input name="orderId" type="hidden" value="<%= order._id %>">
+            <label>New status
+              <select name="orderStatus">
+                <% orderTransitions[order.orderStatus].forEach(value => { %>
+                  <option value="<%= value %>"><%= orderStatusLabels[value] %></option>
+                <% }) %>
+              </select>
+            </label>
+            <button class="button button-small" type="submit">Update order</button>
+          </form>
+        <% } %>
+      </article>
+    <% }) %>
+    </section>
+    <nav class="pagination" aria-label="Order pages">
+      <% const pageUrl = page => '/admin/order/all?' + new URLSearchParams({ page, limit: filters.limit, orderStatus: filters.orderStatus ?? '' }); %>
+      <% if (filters.page > 1) { %><a class="button button-outline" href="<%= pageUrl(filters.page - 1) %>">Previous</a><% } %>
+      <% if (hasNext) { %><a class="button button-outline" href="<%= pageUrl(filters.page + 1) %>">Next</a><% } %>
+    </nav>
+  </main>
+  <script src="/js/admin.js" defer></script>
+</body>
+<%- include('includes/footer') %>

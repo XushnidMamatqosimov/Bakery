@@ -1,0 +1,35 @@
+<%- include('header', { title }) %>
+<main class="shell content-page" data-orders-page>
+  <h1>Your orders</h1>
+  <label class="order-filter" hidden>Filter by status
+    <select data-order-filter>
+      <option value="">All statuses</option>
+      <% Object.entries(orderStatusLabels).forEach(([value, label]) => { %>
+        <option value="<%= value %>"><%= label %></option>
+      <% }) %>
+    </select>
+  </label>
+  <p data-page-feedback role="status">Loading your orders…</p>
+  <a class="button" href="/account?next=orders" data-orders-login hidden>Sign in</a>
+  <div class="order-list" data-order-list></div>
+  <nav class="pagination" data-order-pagination aria-label="Order pages" hidden>
+    <button class="button button-outline" type="button" data-order-page="-1">Previous</button>
+    <span data-current-page></span>
+    <button class="button button-outline" type="button" data-order-page="1">Next</button>
+  </nav>
+  <template id="order-card">
+    <article class="panel">
+      <div class="order-heading"><h2></h2><strong data-order-status></strong></div>
+      <p class="muted"><time></time></p>
+      <ul class="order-items"></ul>
+      <p data-order-total></p>
+      <form class="inline-form" hidden>
+        <label>New status<select aria-label="New order status"></select></label>
+        <button class="button button-small" type="submit">Update order</button>
+      </form>
+    </article>
+  </template>
+  <script type="application/json" id="order-transitions"><%- JSON.stringify({ labels: orderStatusLabels, transitions: orderTransitions }) %></script>
+  <noscript><p>Enable JavaScript to view your orders.</p></noscript>
+</main>
+<%- include('footer') %>

@@ -1,0 +1,23 @@
+<%- include('includes/header', { title: 'Admin sign in' }) %>
+<body class="admin-page">
+  <%- include('includes/admin-nav', { activePage: 'login', signedIn: typeof member !== 'undefined' && Boolean(member) }) %>
+  <main class="shell admin-main">
+    <div class="panel admin-auth admin-auth-login">
+      <div class="admin-auth-copy">
+        <h1>Admin sign in</h1>
+        <form class="auth-form login-container" action="/admin/login" method="post">
+          <label>Bakery username
+            <input name="memberNick" class="member-nick" autocomplete="username" required />
+          </label>
+          <label>Password
+            <input type="password" name="memberPassword" class="member-password" autocomplete="current-password" required />
+          </label>
+          <button class="button button-gold login-btn" name="login" type="submit">Sign in</button>
+        </form>
+        <p class="admin-auth-footer muted">Need an admin account? <a href="/admin/signup">Set up admin</a></p>
+      </div>
+      <img src="/img/bakery/croissant.jpg" alt="A butter croissant on a bakery tray" width="780" height="585" />
+    </div>
+  </main>
+</body>
+<%- include('includes/footer') %>

@@ -1,0 +1,33 @@
+<%- include('includes/header', { title: 'Customers' }) %>
+<body class="admin-page">
+  <%- include('includes/admin-nav', { activePage: 'customers', signedIn: true }) %>
+  <main class="shell admin-main">
+    <header class="admin-heading"><h1>Customers</h1></header>
+    <div class="admin-table">
+      <table class="table table-hover">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <% if (!users.length) { %><tr><td class="empty-row" colspan="4">No customers yet.</td></tr><% } %>
+          <% users.forEach((user, index) => { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= user.memberNick %></td>
+              <td><%= user.memberPhone %></td>
+              <td>
+                <select class="spec-select member-status" id="<%= user._id %>" aria-label="Status for <%= user.memberNick %>">
+                  <option value="ACTIVE" <%= user.memberStatus === 'ACTIVE' ? 'selected' : '' %>>Active</option>
+                  <option value="BLOCK" <%= user.memberStatus === 'BLOCK' ? 'selected' : '' %>>Blocked</option>
+                  <option value="DELETED" <%= user.memberStatus === 'DELETED' ? 'selected' : '' %>>Deleted</option>
+                </select>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script src="/js/users.js"></script>
+</body>
+<%- include('includes/footer') %>

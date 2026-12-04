@@ -1,0 +1,26 @@
+<%- include('header', { title }) %>
+<main class="shell content-page account-page" data-account-page>
+  <h1>Your account</h1>
+  <p data-page-feedback role="status">Checking your session…</p>
+  <section class="panel account-member" data-account-member hidden>
+    <h2 data-member-name></h2>
+    <div class="inline-form"><a class="button" href="/orders">View orders</a><button type="button" class="button button-outline" data-logout>Sign out</button></div>
+  </section>
+  <div class="account-grid" data-account-forms hidden>
+    <form class="panel auth-form" data-auth="login">
+      <h2>Sign in</h2>
+      <label>Username<input name="memberNick" autocomplete="username" required></label>
+      <label>Password<input name="memberPassword" type="password" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Sign in</button>
+    </form>
+    <form class="panel auth-form" data-auth="signup">
+      <h2>Create an account</h2>
+      <label>Username<input name="memberNick" autocomplete="username" required></label>
+      <label>Phone<input name="memberPhone" type="tel" autocomplete="tel" required></label>
+      <label>Password<input name="memberPassword" type="password" autocomplete="new-password" required></label>
+      <button class="button" type="submit">Create account</button>
+    </form>
+  </div>
+  <noscript><p>Enable JavaScript to sign in or create an account.</p></noscript>
+</main>
+<%- include('footer') %>

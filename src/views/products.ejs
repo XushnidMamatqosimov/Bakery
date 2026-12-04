@@ -1,0 +1,225 @@
+<%- include('includes/header', { title: 'Bakery catalog' }) %>
+<body class="admin-page">
+  <%- include('includes/admin-nav', { activePage: 'catalog', signedIn: true }) %>
+  <main class="shell admin-main products-container">
+    <header class="admin-heading">
+      <h1>Bakery catalog</h1>
+      <button type="button" class="button button-gold" id="process-btn">New product</button>
+    </header>
+    <form
+      onsubmit="return validationForm()"
+      action="/admin/product/create"
+      method="POST"
+      class="panel dish-container admin-create"
+      enctype="multipart/form-data"
+    >
+      <h2>New bakery product</h2>
+      <div class="login-input-frame">
+        <div class="long-input">
+          <label>Product Name</label>
+          <input
+            type="text"
+            placeholder="Name"
+            name="productName"
+            class="product-name"
+          />
+        </div>
+        <input
+          name="productStatus"
+          type="hidden"
+          value="PAUSE"
+          class="product-status"
+        />
+      </div>
+      <div class="half-input-frame">
+        <div class="half-input">
+          <label>Product Price</label>
+          <input
+            type="number"
+            placeholder="Price"
+            name="productPrice"
+            min="0"
+            step="0.01"
+            class="product-price"
+          />
+        </div>
+        <div class="half-input">
+          <label>Stock</label>
+          <input
+            type="number"
+            placeholder="Counts"
+            name="productCount"
+            min="0"
+            step="1"
+            class="product-left-count"
+          />
+        </div>
+      </div>
+      <div class="half-input-frame">
+        <div class="half-input">
+          <label>Category</label>
+          <select class="product-collection" name="productCollection">
+            <% Object.entries(productCategories).forEach(([value, label]) => { %>
+              <option value="<%= value %>"><%= label %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="half-input" id="product-collection">
+          <label>Product Size</label>
+          <select class="product-size" name="productSize">
+            <option value="SMALL">Small</option>
+            <option value="NORMAL" selected>Normal</option>
+            <option value="LARGE">Large</option>
+            <option value="SET">Set</option>
+          </select>
+        </div>
+
+        <div class="half-input" id="product-volume" style="display: none">
+          <label>Drink Volume</label>
+          <select class="product-volume" name="productVolume">
+            <option value="0.5">0,5 liters</option>
+            <option value="1" selected>1 liter</option>
+            <option value="1.2">1,2 liters</option>
+            <option value="1.5">1,5 liters</option>
+            <option value="2">2 liters</option>
+          </select>
+        </div>
+      </div>
+      <div class="long-input">
+        <label>Product Description</label>
+        <textarea name="productDesc" class="product-desc"></textarea>
+      </div>
+
+      <div class="img-frame">
+        <label>Product Images</label>
+        <div class="media-frame">
+          <div class="upload-img-box">
+            <img src="/img/upload.svg" class="1" id="image-section-1" />
+            <input
+              type="file"
+              aria-label="Product image 1"
+              name="productImages"
+              accept="image/jpeg,image/png,image/webp"
+              class="image-one"
+              required
+              onchange="previewFileHandler(this, 1)"
+            />
+          </div>
+          <div class="upload-img-box">
+            <img src="/img/upload.svg" class="2" id="image-section-2" />
+            <input
+              type="file"
+              aria-label="Product image 2"
+              name="productImages"
+              accept="image/jpeg,image/png,image/webp"
+              class="image-two"
+              onchange="previewFileHandler(this, 2)"
+            />
+          </div>
+          <div class="upload-img-box">
+            <img src="/img/upload.svg" class="3" id="image-section-3" />
+            <input
+              type="file"
+              aria-label="Product image 3"
+              name="productImages"
+              accept="image/jpeg,image/png,image/webp"
+              class="image-three"
+              onchange="previewFileHandler(this, 3)"
+            />
+          </div>
+          <div class="upload-img-box">
+            <img src="/img/upload.svg" class="4" id="image-section-4" />
+            <input
+              type="file"
+              aria-label="Product image 4"
+              name="productImages"
+              accept="image/jpeg,image/png,image/webp"
+              class="image-four"
+              onchange="previewFileHandler(this, 4)"
+            />
+          </div>
+          <div class="upload-img-box">
+            <img src="/img/upload.svg" class="5" id="image-section-5" />
+            <input
+              type="file"
+              aria-label="Product image 5"
+              name="productImages"
+              accept="image/jpeg,image/png,image/webp"
+              class="image-five"
+              onchange="previewFileHandler(this, 5)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="operation-buttons">
+        <button type="button" class="button button-outline" id="cancel-btn">Cancel</button>
+        <button type="submit" class="button button-gold" id="create-btn">
+          Create
+        </button>
+      </div>
+    </form>
+    <div class="admin-table dishes-table">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Product</th>
+            <th scope="col">Category</th>
+            <th scope="col">Size / Volume</th>
+            <th scope="col">Price</th>
+            <th scope="col">In stock</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+        <% if (!data.length) { %><tr><td class="empty-row" colspan="7">No products yet.</td></tr><% } %>
+        <% data.forEach((value, key) => { %>
+        <tr>
+          <td><%= key+1 %></td>
+          <td><%= value.productName %>
+            <button type="button" class="btn btn-link btn-sm p-0 ml-2"
+              data-toggle="modal" data-target="#edit-product-<%= value._id %>">Edit</button>
+          </td>
+          <td><%= productCategoryLabel(value.productCollection) %></td>
+          <td><%= ['DRINK', 'DRINKS'].includes(value.productCollection) ? (value.productVolume ?? 1) + ' L' : value.productSize %></td>
+          <td>$<%= Number(value.productPrice).toFixed(2) %></td>
+          <td><%= value.productCount %></td>
+          <td>
+            <select class="spec-select new-product-status" 
+                      id="<%= value._id %>" aria-label="Status for <%= value.productName %>">
+              <option value="PAUSE" <%= value.productStatus ==='PAUSE' ? 'selected': '' %>>Hidden</option>
+              <option value="PROSSESS" <%= ['PROSSESS', 'PROCESS'].includes(value.productStatus) ? 'selected': '' %>>For sale</option>
+              <option value="DELETED" <%= ['DELETED', 'DELETE'].includes(value.productStatus) ? 'selected': '' %>>Archived</option>
+            </select>
+          </td>
+        </tr>
+        <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <% data.forEach(product => { %>
+    <div class="modal fade" id="edit-product-<%= product._id %>" tabindex="-1"
+      role="dialog" aria-labelledby="product-title-<%= product._id %>" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document">
+        <form class="modal-content" action="/admin/product/<%= product._id %>" method="post" enctype="multipart/form-data">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="product-title-<%= product._id %>">Edit <%= product.productName %></h2>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          </div>
+          <div class="modal-body">
+            <%- include('includes/product-fields', { product }) %>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+  <script src="/js/products.js"></script>
+</body>
+<%- include('includes/footer') %>

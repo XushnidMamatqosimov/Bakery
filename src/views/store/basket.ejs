@@ -1,0 +1,20 @@
+<%- include('header', { title }) %>
+<main class="shell content-page">
+  <h1>Your basket</h1>
+  <p data-page-feedback role="status">Loading your basket…</p>
+  <div class="basket-grid" data-basket-page data-free-from="<%= delivery.freeFromCents %>" data-delivery-fee="<%= delivery.feeCents %>">
+    <ul class="basket-items" data-basket-items></ul>
+    <aside class="panel basket-total" data-basket-summary hidden>
+      <h2>Order summary</h2>
+      <dl>
+        <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
+        <div><dt>Delivery</dt><dd data-delivery></dd></div>
+        <div class="total-line"><dt>Estimated total</dt><dd data-total></dd></div>
+      </dl>
+      <button class="button" type="button" data-checkout>Place order</button>
+    </aside>
+  </div>
+  <a class="back-link" href="/catalog">Continue shopping</a>
+  <noscript><p>Enable JavaScript to manage your basket and place orders.</p></noscript>
+</main>
+<%- include('footer') %>

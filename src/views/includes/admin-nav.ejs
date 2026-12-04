@@ -1,0 +1,21 @@
+<%
+  const links = signedIn
+    ? [['dashboard', '/admin', 'Dashboard'], ['catalog', '/admin/product/all', 'Catalog'], ['orders', '/admin/order/all', 'Orders'], ['customers', '/admin/user/all', 'Customers']]
+    : [['dashboard', '/admin', 'Dashboard'], ['login', '/admin/login', 'Sign in'], ['signup', '/admin/signup', 'Sign up']];
+%>
+<header class="site-header admin-topbar">
+  <div class="shell header-inner">
+    <a class="brand" href="/admin"><span class="brand-mark" aria-hidden="true">B</span> Bakery <small>Admin</small></a>
+    <nav aria-label="Admin">
+      <% links.forEach(([page, href, label]) => { %>
+        <a href="<%= href %>" <% if (activePage === page) { %>aria-current="page"<% } %>><%= label %></a>
+      <% }) %>
+    </nav>
+    <div class="admin-header-actions">
+      <% if (signedIn) { %>
+        <a class="admin-signout" href="/admin/logout" onclick="return confirm('Do you want to sign out?')">Sign out</a>
+      <% } %>
+      <a class="button button-small button-outline" href="/">View shop</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %>Bakery</title>
+  <link rel="icon" type="image/jpeg" href="/img/bakery/croissant.jpg">
+  <link rel="stylesheet" href="/css/store-base.css">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">B</span> Bakery</a>
+      <nav aria-label="Shop">
+        <a href="/catalog">Catalog</a>
+        <a href="/orders">Orders</a>
+        <a href="/account">Account</a>
+      </nav>
+      <a class="button button-outline basket-link" href="/basket">Basket <span data-basket-count>0</span></a>
+    </div>
+  </header>
