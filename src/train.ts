@@ -1,6 +1,6 @@
 import { T } from "./libs/types/common";
 
-console.log("Hello world");
+/* console.log("Hello world");
 
 // Z-Task
 function sumEvents(arr: number[]): number{
@@ -15,7 +15,7 @@ function sumEvents(arr: number[]): number{
 }
 const array: number[] = [1,2,3,4,5,6];
 console.log(sumEvents(array));
-
+ */
 /* // Y - Task
 function findIntersection(arr1: number[], arr2: number[]): number[]{
     return arr1.filter((value) => arr2.includes(value));
@@ -253,7 +253,7 @@ numberSum(arrayBu); */
 
 You may assume the two numbers do not contain any leading zero, except the number 0 itself. */
 
-const l1 = [2, 4, 3]
+/* const l1 = [2, 4, 3]
 const l2 = [5, 6, 4]
 
 function addTwoNumbers(
@@ -289,4 +289,20 @@ class ListNode {
         this.val = val;
         this.next = next;
     }
+} */
+
+/* Given an integer x, return true if x is a palindrome, and false otherwise. */
+
+function isPalindrome(x: number): boolean {
+    if (x < 0) return false;
+
+    const str = x.toString();
+
+    return str === str.split("").reverse().join("");
 }
+
+console.log(isPalindrome(121));   // true
+console.log(isPalindrome(-121));  // false
+console.log(isPalindrome(10));    // false
+console.log(isPalindrome(1221));  // true
+console.log(isPalindrome(0));     // true
